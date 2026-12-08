@@ -1,0 +1,90 @@
+name: Docker
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+
+env:
+  REGISTRY: ${{ vars.REGISTRY }}
+  IMAGE_NAME: ${{ vars.IMAGE_NAME || 'sport-coach' }}
+
+jobs:
+  build:
+    name: Build image (push only when a registry is configured)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Decide push vs build-only
+        id: mode
+        env:
+          REGISTRY_FROM_VARS: ${{ vars.REGISTRY }}
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+        run: |
+          if [ -z "$REGISTRY_FROM_VARS" ]; then
+            echo "push=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::vars.REGISTRY is not set — build-only: the image is tagged sport-coach:ci and NOT pushed."
+          elif [ -z "$REGISTRY_USERNAME" ] || [ -z "$REGISTRY_PASSWORD" ]; then
+            echo "push=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::vars.REGISTRY is set but the REGISTRY_USERNAME / REGISTRY_PASSWORD secrets are missing — build-only, no push."
+          else
+            echo "push=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # PRs only need a fast single-arch build check; pushes to main/tags go
+      # multi-arch when an actual registry push will happen.
+      - name: Set up QEMU (multi-arch)
+        if: github.event_name != 'pull_request' && steps.mode.outputs.push == 'true'
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Compute platforms and tags
+        id: meta
+        env:
+          REGISTRY_FROM_ENV: ${{ env.REGISTRY }}
+          IMAGE_NAME_FROM_ENV: ${{ env.IMAGE_NAME }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "platforms=linux/amd64" >> "$GITHUB_OUTPUT"
+            echo "tags=sport-coach:pr-${{ github.event.number }}" >> "$GITHUB_OUTPUT"
+          elif [ "$REGISTRY_FROM_ENV" = "" ]; then
+            echo "platforms=linux/amd64" >> "$GITHUB_OUTPUT"
+            echo "tags=sport-coach:ci" >> "$GITHUB_OUTPUT"
+          else
+            echo "platforms=linux/amd64,linux/arm64" >> "$GITHUB_OUTPUT"
+            sha_tag="${REGISTRY_FROM_ENV}/${IMAGE_NAME_FROM_ENV}:sha-${GITHUB_SHA::7}"
+            tags="${REGISTRY_FROM_ENV}/${IMAGE_NAME_FROM_ENV}:latest,${sha_tag}"
+            if [ "${{ github.ref_type }}" = "tag" ]; then
+              version="${GITHUB_REF_NAME#v}"
+              tags="${tags},${REGISTRY_FROM_ENV}/${IMAGE_NAME_FROM_ENV}:${version}"
+              if [[ "$version" =~ ^[0-9]+\.[0-9]+ ]]; then
+                tags="${tags},${REGISTRY_FROM_ENV}/${IMAGE_NAME_FROM_ENV}:${BASH_REMATCH[0]}"
+              fi
+            fi
+            echo "tags=${tags}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Login to the registry
+        if: steps.mode.outputs.push == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Build (and push when a registry is configured)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: ${{ steps.meta.outputs.platforms }}
+          push: ${{ steps.mode.outputs.push == 'true' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# misc
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+
+# env files — secrets are never committed
+.env*
+!.env.example
+
+# app data — the real history and SQLite databases are never committed
+data/coach-history.json
+/data/*
+!/data/coach-history.example.json
+*.db
+*.db-wal
+*.db-shm

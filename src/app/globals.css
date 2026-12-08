@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0c141d;
+  --color-surface: #15202c;
+  --color-surface-2: #1c2936;
+  --color-ink: #eef4f8;
+  --color-muted: #92a6b7;
+  --color-piste-red: #e5484d;
+  --color-piste-blue: #4c9be8;
+  --color-piste-green: #33a06b;
+  --color-gold: #e3a02f;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  /* Desktop tier starts at 1200px (brief), not the Tailwind default 1280px. */
+  --breakpoint-xl: 75rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-night);
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-piste-blue);
+  outline-offset: 2px;
+}
+
+/* Fine pointers (desktop/tablet with a mouse): explicit hand cursor. */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled),
+  a,
+  summary,
+  [role="button"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+}
+
+/* Reduced motion: the app's motion is color cross-fades; kill them. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* CSS immersive mode — fallback when the Fullscreen API is missing or
+   refused (e.g. iPhone Safari). Navigation hidden, viewport locked to
+   100dvh, page scroll blocked. Escape and the always-visible exit
+   button leave the mode; portrait and landscape both work. */
+html.immersive [data-app-nav] {
+  display: none !important;
+}
+
+html.immersive [data-app-shell] {
+  padding-left: 0 !important;
+}
+
+html.immersive,
+html.immersive body {
+  height: 100dvh;
+  overflow: hidden;
+}

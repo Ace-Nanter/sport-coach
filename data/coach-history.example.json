@@ -1,0 +1,263 @@
+{
+  "athlete": "Alex",
+  "goal": "Return to sport — 6-week conditioning",
+  "plan": {
+    "norm_min_per_week": 3,
+    "session_target_min": 20,
+    "weekend_optional": true,
+    "cardio_modes": [
+      "corde à sauter",
+      "vélo d’appartement",
+      "circuit poids du corps"
+    ],
+    "rope": {
+      "statut": "disponible"
+    },
+    "short_session": {
+      "creneau": "12-15 min, quand le temps manque",
+      "option_1": "Circuit poids du corps : 2 min échauffement, 3 tours de 4 x 40 s/20 s (squats, montées de genoux, fentes arrière, step-touch rapide), 1 min entre les tours, 2 min retour au calme",
+      "option_2": "Shadow boxing : 2 min échauffement, 6 x 60 s d’enchaînements (jab-cross-crochet) / 30 s récup, 2 min retour au calme"
+    },
+    "programme": {
+      "debut": "2026-01-05",
+      "objectif": "6 semaines de reconditionnement progressif",
+      "semaines": [
+        {
+          "n": 1,
+          "titre": "Reprise — remettre les tissus en route",
+          "lundi": "Échauffement 3 min 30. 6 × 20 s corde / 40 s récup. Retour au calme 2 min. (~12 min)",
+          "mercredi": "Échauffement 3 min 30 (voir échauffement de référence). 3 tours de : 40 s corde / 20 s transition / 8 sit-to-stand sur une chaise / 20 s / 40 s corde / 20 s / 8 fentes arrière très légères / 60 s récup. Retour au calme 2 min. (~15 min). Les squats se font en RÉPÉTITIONS, pas au chrono.",
+          "vendredi": "Vélo 25-30 min en endurance, FC 120-140, résistance modérée. (La corde a besoin de 48 h entre deux séances d’impact.)"
+        },
+        {
+          "n": 2,
+          "titre": "On installe le rythme",
+          "lundi": "Échauffement 3 min. 8 × 30 s corde / 30 s récup. Retour au calme 2 min. (~14 min)",
+          "mercredi": "Échauffement 3 min 30. 3 tours de : 45 s corde / 20 s / 3 × 8 sit-to-stand (récup libre entre les séries) / 20 s / 45 s corde / 20 s / 8 fentes arrière / 20 s / 30 s gainage. 75 s récup entre tours. (~18 min)",
+          "vendredi": "Corde en blocs : échauffement 3 min, 3 × 3 min de corde / 90 s de récup, retour au calme 2 min. (~15 min)"
+        },
+        {
+          "n": 3,
+          "titre": "Volume",
+          "lundi": "Échauffement 3 min. 10 × 40 s corde / 20 s récup. Retour au calme 2 min. (~16 min)",
+          "mercredi": "Échauffement 3 min 30. 4 tours de : 45 s corde / 20 s / 10 sit-to-stand / 20 s / 45 s corde / 20 s / 45 s mountain climbers / 20 s / 45 s gainage. 75 s récup. (~20 min)",
+          "vendredi": "Corde : 2 × 5 min en continu modéré / 2 min de récup entre les blocs. Ou vélo 30 min si les mollets tirent."
+        },
+        {
+          "n": 4,
+          "titre": "Intensité",
+          "lundi": "Échauffement 3 min. 12 × 45 s corde / 15 s récup. Retour au calme 2 min. (~17 min)",
+          "mercredi": "Échauffement 3 min. 4 tours de : 40 s corde rapide / 20 s / 40 s skater hops (sauts latéraux) / 20 s / 40 s fentes arrière / 20 s / 40 s corde / 20 s / 40 s gainage. 60 s récup. (~20 min)",
+          "vendredi": "Corde : 3 × 4 min / 2 min de récup, rythme régulier soutenu."
+        },
+        {
+          "n": 5,
+          "titre": "Appuis latéraux et explosivité",
+          "lundi": "Échauffement 3 min. 15 × 30 s corde / 15 s récup (fractionné court, cœur haut). (~16 min)",
+          "mercredi": "Échauffement 3 min 30. 4 tours de : 40 s skater hops / 20 s / 40 s corde boxer step / 20 s / 10 fentes arrière alternées / 20 s / 40 s corde / 20 s / 45 s gainage latéral. 75 s récup. (~20 min)",
+          "vendredi": "Corde : 20 min en 40 s d’effort / 20 s de récup, en continu. Ou vélo si fatigue."
+        },
+        {
+          "n": 6,
+          "titre": "Affûtage — arriver frais",
+          "lundi": "Échauffement 3 min. 10 × 30 s corde / 30 s récup, sans forcer. (~13 min)",
+          "mercredi": "Échauffement 3 min. 2 tours de circuit mixte, intensité modérée. (~12 min)",
+          "vendredi": "Vélo ou corde 15-20 min très facile. Aucune nouveauté, aucune performance : on arrive frais."
+        }
+      ],
+      "echauffement": [
+        "45 s — marche rapide sur place, bras qui balancent (monter le cœur)",
+        "30 s — cercles de chevilles, 15 s par pied (les chevilles encaissent tout l’impact)",
+        "30 s — montées de genoux tranquilles",
+        "30 s — cercles de poignets + rotations d’épaules (ce sont les poignets qui font tourner la corde)",
+        "30 s — petits sauts à vide SANS corde, pour réveiller le schéma moteur avant l’impact",
+        "30 s — 6 à 8 sit-to-stand sur une chaise (activation des jambes, sans douleur)",
+        "puis 30 à 60 s de corde très lente avant de lancer les intervalles"
+      ],
+      "regle_jambes": "Les stations jambes se prescrivent en RÉPÉTITIONS, jamais en secondes. Suivre plan.squats_progression. Ne jamais prescrire 40 s de squats tant que 3 × 10 squats complets ne passent pas sans courbatures débilitantes."
+    },
+    "squats_progression": {
+      "constat": "1 seule série de squats tenue le 5 janv., courbatures majeures. Les jambes sont le point faible alors que les appuis sont LE mouvement clé du programme.",
+      "principe": "Progression par répétitions, jamais au temps. Toujours garder 3 répétitions en réserve, jamais l’échec.",
+      "etapes": [
+        "Étape 0 (maintenant) : 2 séries de 6 à 8 sit-to-stand sur une chaise, amplitude confortable, 2 fois par semaine.",
+        "Étape 1 : 3 séries de 8 sit-to-stand, puis 2 séries de 8 squats partiels (cuisses à 45°).",
+        "Étape 2 : 3 séries de 10 squats complets au poids du corps.",
+        "Étape 3 : 3 séries de 10 avec descente lente de 3 s, ou 5 s de tenue en bas."
+      ],
+      "regle": "Ne passer à l’étape suivante que quand la précédente passe sans courbatures débilitantes le lendemain."
+    }
+  },
+  "never_ask": [
+    "douleur lombaire / dos",
+    "poids"
+  ],
+  "sessions": [
+    {
+      "date": "2025-11-03",
+      "duration_min": 30,
+      "difficulty": 4.0,
+      "activities": [
+        "vélo",
+        "15 pompes"
+      ],
+      "notes": "séance du 3 (reconstituée depuis le bilan initial)",
+      "week": "2025-W45",
+      "logged_at": "2025-11-03T18:12:44.310000+00:00"
+    },
+    {
+      "date": "2025-11-10",
+      "duration_min": 30,
+      "difficulty": 4.0,
+      "activities": [
+        "vélo",
+        "15 pompes"
+      ],
+      "notes": "séance du 10 (reconstituée depuis le bilan initial)",
+      "week": "2025-W46",
+      "logged_at": "2025-11-10T18:09:12.540000+00:00"
+    },
+    {
+      "date": "2025-11-20",
+      "duration_min": 30,
+      "difficulty": 6.0,
+      "activities": [
+        "vélo",
+        "20 pompes",
+        "planche"
+      ],
+      "notes": "",
+      "week": "2025-W47",
+      "logged_at": "2025-11-20T19:40:05.102000+00:00"
+    },
+    {
+      "date": "2025-12-04",
+      "duration_min": 30,
+      "difficulty": 5.5,
+      "activities": [
+        "vélo 30 min",
+        "pompes 25 au total (15 puis 10 en fin de séance)",
+        "étirements",
+        "planche 30 s",
+        "30 abdos buste pieds en l’air"
+      ],
+      "notes": "FC moy 124 / max 152 (montre connectée, 29 min, 216 kcal actives). Difficulté confirmée par l’athlète : 5 à 6/10 (5.5 retenu). Pompes : 2 séries, 15 puis 10 — le max en UNE série est 15, pas 25.",
+      "week": "2025-W49",
+      "logged_at": "2025-12-04T21:03:56.660000+00:00"
+    },
+    {
+      "date": "2025-12-15",
+      "duration_min": 30,
+      "difficulty": 6.0,
+      "activities": [
+        "vélo 30 min",
+        "pompes 20 + 10 (2 séries)",
+        "étirements",
+        "planche 35 s"
+      ],
+      "notes": "Montre connectée, séance du 15-12-2025. 30 min, 208 kcal actives, FC moy 131 / max 157. Répartition : 6:10 échauffement (101-124), 7:25 aérobie (125-141), 16:25 endurance (142-158), 0 min anaérobie et 0 min seuil. Difficulté ressentie 6/10.",
+      "week": "2025-W51",
+      "logged_at": "2025-12-15T19:22:31.480000+00:00",
+      "hr_avg": 131,
+      "hr_max": 157,
+      "kcal_active": 208,
+      "zones": {
+        "echauffement_101_124": "06:10 (20%)",
+        "aerobic_125_141": "07:25 (25%)",
+        "endurance_142_158": "16:25 (55%)",
+        "anaerobic_159_170": "00:00 (0%)",
+        "seuil_171_plus": "00:00 (0%)"
+      }
+    },
+    {
+      "date": "2025-12-19",
+      "duration_min": 30,
+      "difficulty": 7.5,
+      "activities": [
+        "vélo 30 min",
+        "pompes 22 + 10 (2 séries)",
+        "planche 45 s"
+      ],
+      "notes": "Montre connectée, séance du 19-12-2025. 30 min, 287 kcal actives, FC moy 142 / max 161. Zones : échauffement 101-124 = 1:15 (4%), aérobie 125-141 = 6:20 (21%), endurance 142-158 = 19:00 (63%), anaérobie 159-170 = 3:25 (11%), seuil 171+ = 0:00. Premier passage en anaérobie depuis le début du suivi. Difficulté ressentie confirmée par l’athlète : 7,5/10.",
+      "week": "2025-W51",
+      "logged_at": "2025-12-19T20:15:09.910000+00:00",
+      "hr_avg": 142,
+      "hr_max": 161,
+      "kcal_active": 287,
+      "zones": {
+        "echauffement_101_124": "01:15 (4%)",
+        "aerobic_125_141": "06:20 (21%)",
+        "endurance_142_158": "19:00 (63%)",
+        "anaerobic_159_170": "03:25 (11%)",
+        "seuil_171_plus": "00:00 (0%)"
+      }
+    },
+    {
+      "date": "2026-01-05",
+      "duration_min": 17,
+      "difficulty": null,
+      "activities": [
+        "corde à sauter 16:30 (712 sauts)",
+        "circuit corde + poids du corps (série 1 complète)",
+        "squats : 1 seule série, très difficile"
+      ],
+      "notes": "Montre connectée, séance du 05-01-2026. 16:30, 712 sauts, 165 kcal actives, FC moy 139 / max 168. Vitesse moyenne 43 sauts/min, max 149 sauts/min. Zones : échauffement 102-124 = 1:50 (11%), aérobie 125-141 = 3:30 (21%), endurance 142-159 = 7:40 (46%), anaérobie 160-170 = 2:50 (17%), seuil 171+ = 0:40 (4%). Premier passage en zone seuil. Squats : une seule série possible, jambes très lourdes le lendemain — la capacité jambes reste le point faible du programme. Difficulté ressentie non chiffrée.",
+      "week": "2026-W02",
+      "logged_at": "2026-01-06T06:45:00.000000+00:00",
+      "hr_avg": 139,
+      "hr_max": 168,
+      "kcal_active": 165,
+      "jumps": 712,
+      "zones": {
+        "echauffement_102_124": "01:50 (11%)",
+        "aerobic_125_141": "03:30 (21%)",
+        "endurance_142_159": "07:40 (46%)",
+        "anaerobic_160_170": "02:50 (17%)",
+        "seuil_171_plus": "00:40 (4%)"
+      }
+    }
+  ],
+  "prs": {
+    "planche_sec": 45,
+    "pompes_reps": 22
+  },
+  "weekly": [
+    {
+      "week": "2025-W45",
+      "sessions": 1,
+      "total_min": 30,
+      "avg_difficulty": 4.0
+    },
+    {
+      "week": "2025-W46",
+      "sessions": 1,
+      "total_min": 30,
+      "avg_difficulty": 4.0
+    },
+    {
+      "week": "2025-W47",
+      "sessions": 1,
+      "total_min": 30,
+      "avg_difficulty": 6.0
+    },
+    {
+      "week": "2025-W49",
+      "sessions": 1,
+      "total_min": 30,
+      "avg_difficulty": 5.5
+    },
+    {
+      "week": "2025-W51",
+      "sessions": 2,
+      "total_min": 60,
+      "avg_difficulty": 6.75
+    }
+  ],
+  "manques": [
+    {
+      "date": "2025-12-22",
+      "jour": "lundi",
+      "raison": "non réalisée (déclarée par l’athlète le 23 déc.)"
+    }
+  ]
+}

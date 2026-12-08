@@ -1,0 +1,27 @@
+services:
+  sport-coach:
+    image: ${IMAGE}
+    container_name: sport-coach
+    env_file: .env
+    environment:
+      COACH_DB_PATH: /data/sport-coach.db
+      COACH_SYNC_TOKEN: ${COACH_SYNC_TOKEN:-}
+    volumes:
+      # Relative to this compose file -> deploy/coach-data on the host.
+      # Holds the SQLite database + backups (snapshots and uploads tar
+      # archives) + the uploaded capture files.
+      # Make it writable by the container user: chown -R 1001:1001 coach-data
+      - ./coach-data:/data
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
