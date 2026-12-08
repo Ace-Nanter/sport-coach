@@ -6,9 +6,12 @@ on:
     branches: [main]
     tags: ["v*.*.*"]
 
+# Registry settings are accepted from either repository Variables or Secrets,
+# so a value saved in the "wrong" tab still works. Values are never printed:
+# the diagnostic notice only reports yes/no flags and where REGISTRY came from.
 env:
-  REGISTRY: ${{ vars.REGISTRY }}
-  IMAGE_NAME: ${{ vars.IMAGE_NAME || 'sport-coach' }}
+  REGISTRY: ${{ vars.REGISTRY || secrets.REGISTRY }}
+  IMAGE_NAME: ${{ vars.IMAGE_NAME || secrets.IMAGE_NAME || 'sport-coach' }}
 
 jobs:
   build:
@@ -22,16 +25,45 @@ jobs:
       - name: Decide push vs build-only
         id: mode
         env:
-          REGISTRY_FROM_VARS: ${{ vars.REGISTRY }}
-          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
-          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+          REGISTRY_FROM_VARS: ${{ vars.REGISTRY || secrets.REGISTRY }}
+          REGISTRY_IS_VAR: ${{ vars.REGISTRY != '' }}
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME || vars.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD || vars.REGISTRY_PASSWORD }}
+          IMAGE_NAME_VAR: ${{ vars.IMAGE_NAME }}
+          IMAGE_NAME_SECRET: ${{ secrets.IMAGE_NAME }}
         run: |
-          if [ -z "$REGISTRY_FROM_VARS" ]; then
+          registry_source="none"
+          if [ -n "$REGISTRY_FROM_VARS" ]; then
+            if [ "$REGISTRY_IS_VAR" = "true" ]; then
+              registry_source="vars"
+            else
+              registry_source="secrets"
+            fi
+          fi
+          image_source="none"
+          if [ -n "$IMAGE_NAME_VAR" ]; then
+            image_source="vars"
+          elif [ -n "$IMAGE_NAME_SECRET" ]; then
+            image_source="secrets"
+          fi
+          registry_flag=no
+          image_flag=no
+          user_flag=no
+          pass_flag=no
+          if [ -n "$REGISTRY_FROM_VARS" ]; then registry_flag=yes; fi
+          if [ -n "$IMAGE_NAME_VAR" ] || [ -n "$IMAGE_NAME_SECRET" ]; then image_flag=yes; fi
+          if [ -n "$REGISTRY_USERNAME" ]; then user_flag=yes; fi
+          if [ -n "$REGISTRY_PASSWORD" ]; then pass_flag=yes; fi
+          echo "::notice::config REGISTRY=${registry_flag} source=${registry_source} IMAGE_NAME=${image_flag} source=${image_source} REGISTRY_USERNAME=${user_flag} REGISTRY_PASSWORD=${pass_flag}"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
             echo "push=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::vars.REGISTRY is not set — build-only: the image is tagged sport-coach:ci and NOT pushed."
+            echo "::notice::pull_request event — build-only fast check, never push."
+          elif [ -z "$REGISTRY_FROM_VARS" ]; then
+            echo "push=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::REGISTRY is not set (checked vars and secrets) — build-only: the image is tagged sport-coach:ci and NOT pushed."
           elif [ -z "$REGISTRY_USERNAME" ] || [ -z "$REGISTRY_PASSWORD" ]; then
             echo "push=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::vars.REGISTRY is set but the REGISTRY_USERNAME / REGISTRY_PASSWORD secrets are missing — build-only, no push."
+            echo "::notice::REGISTRY is set but REGISTRY_USERNAME / REGISTRY_PASSWORD are missing (checked secrets and vars) — build-only, no push."
           else
             echo "push=true" >> "$GITHUB_OUTPUT"
           fi
@@ -76,8 +108,8 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
-          username: ${{ secrets.REGISTRY_USERNAME }}
-          password: ${{ secrets.REGISTRY_PASSWORD }}
+          username: ${{ secrets.REGISTRY_USERNAME || vars.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD || vars.REGISTRY_PASSWORD }}
 
       - name: Build (and push when a registry is configured)
         uses: docker/build-push-action@v6
