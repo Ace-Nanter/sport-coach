@@ -10,7 +10,8 @@ on:
 # DOCKER_REGISTRY_USERNAME / DOCKER_REGISTRY_PASSWORD; Variables with the
 # same names are accepted as a fallback. The image name is fixed. Values
 # are never printed: the diagnostic notice only reports yes/no flags and
-# the image name.
+# the image name. When pushing, the runtime "Normalize registry host" step
+# strips any scheme and trailing slash from the host before tags and login.
 env:
   REGISTRY: ${{ secrets.DOCKER_REGISTRY_HOST || vars.DOCKER_REGISTRY_HOST }}
   IMAGE_NAME: sport-coach
@@ -59,6 +60,16 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+
+      - name: Normalize registry host
+        if: steps.mode.outputs.push == 'true'
+        run: |
+          HOST="${{ secrets.DOCKER_REGISTRY_HOST || vars.DOCKER_REGISTRY_HOST }}"
+          HOST="${HOST#http://}"
+          HOST="${HOST#https://}"
+          HOST="${HOST%/}"
+          echo "REGISTRY=$HOST" >> "$GITHUB_ENV"
+          echo "::notice::registry host normalized (scheme/slash stripped)"
 
       - name: Compute platforms and tags
         id: meta
