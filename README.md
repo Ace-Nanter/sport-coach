@@ -234,16 +234,19 @@ as a non-root user (uid 1001) and declares a `HEALTHCHECK` on
   `next build` — Node 22 with npm caching.
 - **`docker.yml`** (PR, `main`, `v*` tags): builds the image with buildx.
   - PR: `linux/amd64` build check only — never pushed.
-  - `main` and tags: pushes `latest`, `sha-<7>` and semver tags **only
-    when the registry is configured**:
-    - variable `REGISTRY` — the registry host (e.g. `ghcr.io` or your own);
-    - variable `IMAGE_NAME` — repository/image name (default `sport-coach`);
-    - secrets `REGISTRY_USERNAME` / `REGISTRY_PASSWORD` — registry
+  - `main` and tags: pushes **only when the registry is configured**. The
+    image name is fixed (`sport-coach`); tags pushed are `latest`,
+    `sha-<7>` and semver tags on `v*` releases. Configure three
+    repository **secrets**:
+    - `DOCKER_REGISTRY_HOST` — the registry host;
+    - `DOCKER_REGISTRY_USERNAME` / `DOCKER_REGISTRY_PASSWORD` — registry
       credentials.
-  - When `vars.REGISTRY` or the secrets are missing the job still
-    **builds** and passes — a local `sport-coach:ci` image, no push, and
-    an explicit `::notice` explains why. `GITHUB_TOKEN` is never used
-    against an external registry and no credential is hardcoded.
+    - Repository Variables with the same names work as a fallback; push
+      happens only when host and credentials are all present.
+  - When `DOCKER_REGISTRY_HOST` or the credential secrets are missing the
+    job still **builds** and passes — a local `sport-coach:ci` image, no
+    push, and an explicit `::notice` explains why. `GITHUB_TOKEN` is never
+    used against an external registry and no credential is hardcoded.
 
 ## Deployment
 
@@ -256,15 +259,14 @@ mkdir -p /opt/sport-coach && cd /opt/sport-coach
 cp .env.example deploy/.env   # then fill in the COACH_* values
 mkdir -p deploy/coach-data    # runtime data volume
 chown -R 1001:1001 deploy/coach-data   # writable by the container user
-IMAGE=ghcr.io/<owner>/sport-coach:latest \
+IMAGE=<host>/sport-coach:latest \
   docker compose -f deploy/compose.yaml up -d
 ```
 
 `IMAGE` is the only compose variable and has **no default** — set it to
-your registry path (`ghcr.io/<owner>/sport-coach:latest`,
-`<your-registry>/sport-coach:latest`, …). Point the reverse proxy at
-`127.0.0.1:3000` (or the compose-published port) with a TLS certificate
-as usual.
+your registry path (`<host>/sport-coach:latest`). Point the reverse proxy
+at `127.0.0.1:3000` (or the compose-published port) with a TLS
+certificate as usual.
 
 ## Tests
 
